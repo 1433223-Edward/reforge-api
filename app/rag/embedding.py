@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-from openai import OpenAI
 
 class EmbeddingModel(ABC):
     """
@@ -28,6 +27,10 @@ class RealEmbeddingModel(EmbeddingModel):
         self,
         model_name: str = "text-embedding-3-small",
     ):
+        # Keep offline ingestion, fake embeddings and local models independent
+        # of the network provider's import time and optional dependencies.
+        from openai import OpenAI
+
         self.client = OpenAI()
         self.model_name = model_name
 
